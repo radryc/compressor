@@ -327,7 +327,7 @@ func (r *Reader) fill() error {
 			continue
 		}
 		if r.h.session() {
-			if !r.started && len(r.dict) == 0 && r.cfg.startSeq == 0 {
+			if !r.started && (len(r.dict) > 0 || r.cfg.startSeq == 0) {
 				r.started = true
 			}
 			if !r.started {

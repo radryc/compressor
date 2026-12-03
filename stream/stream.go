@@ -998,7 +998,9 @@ func (d *Decompressor) decompressSession(ctx context.Context, h *header, m *mode
 	if len(dict) > 0 {
 		eng.Prime(dict)
 	}
-	restored := len(dict) == 0 && d.cfg.startSeq == 0
+	// A primed dictionary already gives the engine the history a resumed
+	// stream needs, exactly like a restored keyframe.
+	restored := len(dict) > 0 || d.cfg.startSeq == 0
 
 	fh, payload := first, firstPayload
 	for {
